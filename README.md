@@ -1,16 +1,39 @@
-# SitePulse Audit x402 MCP Client
+# Kirill x402 API Hub & MCP Bridge
 
-Lightweight Model Context Protocol (MCP) client and skill for calling the live [SitePulse x402 API](https://sitepulse-audit-x402.srbrkirill.workers.dev/health) over Base USDC (`eip155:8453`, `$0.02 USDC` per call, no account or API key required).
+Open-source Model Context Protocol (MCP) client and skill connecting AI agents to 20 live `x402` v2 endpoints on Base mainnet USDC (`eip155:8453`), with zero API keys or subscriptions required.
 
-## Available endpoints
+## Live x402 endpoints
 
-- `GET https://sitepulse-audit-x402.srbrkirill.workers.dev/audit/seo?url=<target>` checks `<title>`, meta description, `<h1>`, canonical URL, OpenGraph, image `alt` coverage, and JSON-LD.
-- `GET https://sitepulse-audit-x402.srbrkirill.workers.dev/audit/security?url=<target>` scores HSTS, CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and exposed server headers.
-- `GET https://sitepulse-audit-x402.srbrkirill.workers.dev/audit/crawl?url=<target>` inspects `/robots.txt`, AI crawler rules (`GPTBot`, `ClaudeBot`, `PerplexityBot`), and `/sitemap.xml` URL counts.
+- Hub catalog and health: https://kirill-x402-api-hub.srbrkirill.workers.dev/health
+- OpenAPI 3.1 spec: https://kirill-x402-api-hub.srbrkirill.workers.dev/openapi.json
+- Agent discovery (`llms.txt`): https://kirill-x402-api-hub.srbrkirill.workers.dev/llms.txt
+- Legacy SitePulse mirror: https://sitepulse-audit-x402.srbrkirill.workers.dev/health
 
-## Payment model
+### Popular endpoints ($0.01 to $0.02 USDC)
 
-Every audit route implements `x402` v2 (`scheme: "exact"`, `network: "eip155:8453"`, `USD Coin`). Call any route without a payment header to receive the `402 Payment Required` challenge and `PAYMENT-REQUIRED` header, sign the Base USDC transfer for `$0.02`, and retry with `PAYMENT-SIGNATURE`.
+- `/v1/read/markdown?url=...` converts any public webpage to clean Markdown while keeping code blocks and links.
+- `/v1/extract/contacts?url=...` pulls emails, LinkedIn, X, GitHub, Telegram, and Discord links.
+- `/v1/extract/schema?url=...` extracts OpenGraph, Twitter Cards, JSON-LD, and RSS/Atom feeds.
+- `/v1/audit/seo?url=...` runs technical SEO checks and returns a 0-100 score.
+- `/v1/audit/security?url=...` inspects HSTS, CSP, X-Frame-Options, Referrer-Policy, and Permissions-Policy.
+- `/v1/audit/crawl?url=...` checks `/robots.txt`, AI bot rules (`GPTBot`, `ClaudeBot`, `PerplexityBot`), and `/sitemap.xml`.
+- `/v1/audit/dns?domain=...` checks SPF, DMARC, MX, and CAA records over Cloudflare DoH.
+- `/v1/crypto/token-price?id=solana` fetches live USD price and 24h change.
+- `/v1/crypto/dex-pair?address=...` reads live DEX liquidity, volume, FDV, and buy/sell counts.
+- `/v1/network/redirect-trace?url=...` traces HTTP redirects safely up to 10 hops.
+
+### Niche endpoints ($0.05 to $0.08 USDC)
+
+- `/v1/niche/ai-text-audit?text=...` detects AI writing tells and returns concrete edits.
+- `/v1/niche/prompt-injection-scan?url=...` scans untrusted pages or text for indirect prompt-injection patterns and zero-width characters.
+- `/v1/niche/json-to-schema?json=...` compiles raw JSON into TypeScript, Zod, and JSON Schema Draft-2020-12.
+- `/v1/niche/llms-txt-audit?url=...` scores AI-agent readiness (`/llms.txt`, `/.well-known/agent.json`, AI crawlers).
+- `/v1/niche/x402-probe?target=...` validates x402 v2 and Base USDC compliance for any endpoint.
+- `/v1/niche/token-risk-check?address=...` scores DEX liquidity and token risk heuristics.
+- `/v1/niche/cron-schedule-eval?expr=...` parses 5-field Cron expressions and calculates the next 10 UTC runs.
+- `/v1/niche/github-bounty-check?url=...` inspects a GitHub issue for repo activity, reward amount, and prompt-injection traps.
+- `/v1/niche/email-auth-deep?domain=...` audits RFC 7208 recursive SPF lookup counts (against the 10-lookup limit), DMARC policy, and MTA-STS.
+- `/v1/niche/rss-atom-normalize?url=...` normalizes RSS 2.0, Atom, and JSON Feed sources into uniform JSON.
 
 ## Run the local MCP stdio bridge
 
@@ -18,8 +41,8 @@ Every audit route implements `x402` v2 (`scheme: "exact"`, `network: "eip155:845
 python mcp_bridge.py
 ```
 
-Set `X402_PAYMENT_SIGNATURE` in your environment when passing a pre-signed header, or let your x402-aware agent wallet handle the `402` challenge directly against the Worker URL.
+Set `X402_PAYMENT_SIGNATURE` in your environment when forwarding a pre-signed header, or let an x402-capable wallet settle directly against any endpoint URL above.
 
-## Storefront and custom audits
+## More tools and storefront
 
-More tools and direct USDC settlement details: [srbrkirill-arch.github.io](https://srbrkirill-arch.github.io/)
+[srbrkirill-arch.github.io](https://srbrkirill-arch.github.io/)

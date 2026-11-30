@@ -1,22 +1,21 @@
 ---
 name: sitepulse-x402-audit
-description: Run pay-per-call technical SEO, HTTP security header, and robots/sitemap audits via the live SitePulse x402 endpoint on Base USDC.
+description: Call 20 pay-per-call x402 Base USDC endpoints for web reading, SEO/security/DNS audits, prompt-injection scanning, schema compilation, and DEX risk checks.
 ---
 
-# SitePulse x402 Audit Skill
+# Kirill x402 API Hub Skill
 
-Use this skill when an agent needs an instant technical SEO, HTTP security header, or AI-crawler audit of a public website and can settle `x402` v2 micro-payments (`$0.02 USDC` on Base `eip155:8453`).
+Use this skill when an agent needs live web extraction, technical audits, email DNS diagnostics, prompt-injection checks, or DEX metrics and can settle `x402` v2 micro-payments (`$0.01` to `$0.08 USDC` on Base `eip155:8453`).
 
-## Endpoints
+## Discovery
 
-- SEO and metadata: `https://sitepulse-audit-x402.srbrkirill.workers.dev/audit/seo?url={url}`
-- HTTP security headers: `https://sitepulse-audit-x402.srbrkirill.workers.dev/audit/security?url={url}`
-- Crawlability and AI bots: `https://sitepulse-audit-x402.srbrkirill.workers.dev/audit/crawl?url={url}`
-- Health and pricing metadata: `https://sitepulse-audit-x402.srbrkirill.workers.dev/health`
+- Catalog JSON: `https://kirill-x402-api-hub.srbrkirill.workers.dev/health`
+- OpenAPI 3.1: `https://kirill-x402-api-hub.srbrkirill.workers.dev/openapi.json`
+- Agent summary: `https://kirill-x402-api-hub.srbrkirill.workers.dev/llms.txt`
 
-## Protocol flow
+## Payment flow
 
-1. Send `GET` to the target endpoint.
-2. Parse the `402` response body or base64 `PAYMENT-REQUIRED` header (`x402Version: 2`, `eip155:8453`, `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`).
+1. Send `GET` to any `/v1/...` route.
+2. Read the `402` JSON body or base64 `PAYMENT-REQUIRED` header (`x402Version: 2`, `eip155:8453`, `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`).
 3. Sign the exact-amount EIP-3009 USDC authorization and resend with `PAYMENT-SIGNATURE`.
-4. Read the audit JSON and settlement receipt in `PAYMENT-RESPONSE`.
+4. Read the response JSON and settlement receipt in `PAYMENT-RESPONSE`.

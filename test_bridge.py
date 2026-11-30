@@ -4,17 +4,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from mcp_bridge import call_sitepulse, handle_rpc  # noqa: E402
+from mcp_bridge import ALLOWED_ROUTES, call_hub, handle_rpc  # noqa: E402
 
 
 class BridgeTests(unittest.TestCase):
-    def test_mcp_tools_list(self) -> None:
+    def test_mcp_tools_list_and_20_routes(self) -> None:
+        self.assertEqual(len(ALLOWED_ROUTES), 20)
         resp = handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
-        self.assertEqual(resp["result"]["tools"][0]["name"], "sitepulse_x402_call")
+        names = [t["name"] for t in resp["result"]["tools"]]
+        self.assertEqual(names, ["x402_hub_catalog", "x402_hub_call"])
 
-    def test_invalid_audit_type_raises(self) -> None:
+    def test_invalid_route_raises(self) -> None:
         with self.assertRaises(ValueError):
-            call_sitepulse("invalid", "https://srbrkirill-arch.github.io")
+            call_hub("/v1/unknown", {"url": "https://srbrkirill-arch.github.io"})
 
 
 if __name__ == "__main__":
