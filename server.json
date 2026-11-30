@@ -1,12 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.srbrkirill-arch/sitepulse-x402-mcp",
-  "description": "MCP bridge & server for 20 x402 Base USDC APIs: markdown, SEO/security/DNS & prompt audit.",
+  "title": "Kirill x402 API Hub MCP",
+  "description": "40 x402 Base USDC APIs & MCP tools: web parsing, B2B sales signals, SEO/DNS, and dev/sec audits.",
+  "websiteUrl": "https://srbrkirill-arch.github.io/",
+  "icons": [
+    {
+      "src": "https://kirill-x402-api-hub.srbrkirill.workers.dev/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["64x64"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/srbrkirill-arch/sitepulse-x402-mcp",
     "source": "github"
   },
-  "version": "2.0.0",
+  "version": "2.1.0",
   "remotes": [
     {
       "type": "streamable-http",

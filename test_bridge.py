@@ -8,11 +8,13 @@ from mcp_bridge import ALLOWED_ROUTES, call_hub, handle_rpc  # noqa: E402
 
 
 class BridgeTests(unittest.TestCase):
-    def test_mcp_tools_list_and_20_routes(self) -> None:
-        self.assertEqual(len(ALLOWED_ROUTES), 20)
+    def test_mcp_tools_list_and_40_routes(self) -> None:
+        self.assertEqual(len(ALLOWED_ROUTES), 40)
         resp = handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         names = [t["name"] for t in resp["result"]["tools"]]
         self.assertEqual(names, ["x402_hub_catalog", "x402_hub_call"])
+        for t in resp["result"]["tools"]:
+            self.assertTrue(t["annotations"]["readOnlyHint"])
 
     def test_invalid_route_raises(self) -> None:
         with self.assertRaises(ValueError):

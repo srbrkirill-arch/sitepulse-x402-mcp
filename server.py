@@ -30,6 +30,7 @@ TOOLS = [
     {
         "name": "audit_seo_and_meta",
         "description": "Audit a URL for title, meta description, H1s, canonical, OpenGraph, image alt text, and JSON-LD.",
+        "annotations": {"title": "Audit SEO & Meta", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True},
         "inputSchema": {
             "type": "object",
             "properties": {"url": {"type": "string", "description": "Full HTTP/HTTPS URL to audit"}},
@@ -39,6 +40,7 @@ TOOLS = [
     {
         "name": "audit_security_headers",
         "description": "Inspect HTTP security headers (HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy) and leaked banners.",
+        "annotations": {"title": "Audit Security Headers", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True},
         "inputSchema": {
             "type": "object",
             "properties": {"url": {"type": "string", "description": "Full HTTP/HTTPS URL to inspect"}},
@@ -48,6 +50,7 @@ TOOLS = [
     {
         "name": "audit_robots_and_sitemap",
         "description": "Check /robots.txt, AI crawler rules (GPTBot, ClaudeBot), and /sitemap.xml URL counts.",
+        "annotations": {"title": "Audit Robots & Sitemap", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True},
         "inputSchema": {
             "type": "object",
             "properties": {"url": {"type": "string", "description": "Root or page URL of target site"}},
