@@ -1,5 +1,7 @@
 # SitePulse Audit MCP Server (with x402 API Bridge)
 
+[![Kirill x402 API Hub MCP connector](https://glama.ai/mcp/connectors/dev.workers.srbrkirill.kirill-x402-api-hub/kirill-x402-api-hub-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/dev.workers.srbrkirill.kirill-x402-api-hub/kirill-x402-api-hub-mcp)
+
 Standalone, zero-dependency Python 3.10+ Model Context Protocol (MCP) server for technical SEO, HTTP security header, and AI-crawler (`robots.txt` / `sitemap.xml`) audits. It runs locally over `stdio` or as a local HTTP server with optional `x402` Base USDC paywall support (`server.py`), and also ships an optional bridge client (`mcp_bridge.py`) and agent skill (`SKILL.md`) for connecting to 20 hosted endpoints.
 
 ## Local MCP server tools (runs directly from source)
