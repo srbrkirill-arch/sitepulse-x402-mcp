@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.srbrkirill-arch/sitepulse-x402-mcp",
+  "description": "MCP bridge and skill for SitePulse x402 SEO, security headers, and AI-crawler audits ($0.02 USDC on Base).",
+  "repository": {
+    "url": "https://github.com/srbrkirill-arch/sitepulse-x402-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sitepulse-audit-x402.srbrkirill.workers.dev/health"
+    }
+  ]
+}
