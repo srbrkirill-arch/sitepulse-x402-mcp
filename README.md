@@ -2,9 +2,12 @@
 
 Open-source Model Context Protocol (MCP) client and skill connecting AI agents to 20 live `x402` v2 endpoints on Base mainnet USDC (`eip155:8453`), with zero API keys or subscriptions required.
 
-## Live x402 endpoints
+## Live x402 endpoints & discovery
 
 - Hub catalog and health: https://kirill-x402-api-hub.srbrkirill.workers.dev/health
+- Remote Streamable HTTP MCP: https://kirill-x402-api-hub.srbrkirill.workers.dev/mcp
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=sitepulse-x402-mcp
+- x402scan Explorer (20 resources): https://www.x402scan.com/server/be7af0a2-a824-4805-83c1-2f37100d1cbb
 - OpenAPI 3.1 spec: https://kirill-x402-api-hub.srbrkirill.workers.dev/openapi.json
 - Agent discovery (`llms.txt`): https://kirill-x402-api-hub.srbrkirill.workers.dev/llms.txt
 - Legacy SitePulse mirror: https://sitepulse-audit-x402.srbrkirill.workers.dev/health
@@ -34,6 +37,21 @@ Open-source Model Context Protocol (MCP) client and skill connecting AI agents t
 - `/v1/niche/github-bounty-check?url=...` inspects a GitHub issue for repo activity, reward amount, and prompt-injection traps.
 - `/v1/niche/email-auth-deep?domain=...` audits RFC 7208 recursive SPF lookup counts (against the 10-lookup limit), DMARC policy, and MTA-STS.
 - `/v1/niche/rss-atom-normalize?url=...` normalizes RSS 2.0, Atom, and JSON Feed sources into uniform JSON.
+
+## Connect via Remote MCP (Streamable HTTP)
+
+Add this entry to Claude Desktop, Cursor, or any Streamable HTTP MCP client (`initialize` and `tools/list` require no API key):
+
+```json
+{
+  "mcpServers": {
+    "kirill-x402-api-hub": {
+      "type": "streamable-http",
+      "url": "https://kirill-x402-api-hub.srbrkirill.workers.dev/mcp"
+    }
+  }
+}
+```
 
 ## Run the local MCP stdio bridge
 
