@@ -49,9 +49,15 @@ export X402_PRICE_USDC=0.02
 python server.py --http 8787
 ```
 
-## Optional hosted Streamable HTTP MCP & bridge
+## Optional hosted Streamable HTTP MCP & SDK/Action Kit
 
-For 17 additional niche tools (prompt-injection scan, AI-writing tells, recursive SPF/DMARC lookup audit, JSON-to-Zod schema compiler, DEX liquidity risk) without running local Python for each route, connect to our remote Streamable HTTP MCP endpoint or run the bridge:
+For **45 hosted pay-per-call endpoints** (and **43 MCP tools**) without running local Python for each route, connect to our remote Streamable HTTP MCP endpoint:
+
+- **5 USA Deep Data (`/v1/us/*`):** SEC EDGAR filings, USASpending federal contracts, ClinicalTrials.gov v2 pipeline, NY Fed SOFR / US Treasury rates, NHTSA safety recalls (`$0.03–$0.07 USDC`).
+- **5 China Deep Data (`/v1/cn/*`):** NBS PMI/Customs/CPI & PBOC LPR, A-Share & Northbound flows, HKEX filings, BIS export controls + SEC 20-F/6-K, UN Comtrade + LEI (`$0.06–$0.07 USDC`).
+- **10 Deep Intel (`/v1/intel/*`):** GoPlus + Jupiter/RugCheck token deep security, EVM wallet threat screen, stablecoin peg flows, CISA KEV exploits, OSV.dev supply-chain CVEs, GLEIF KYB/LEI, RDAP/DNSSEC, WordPress M&A, GitHub+HN traction, Global FX (`$0.02–$0.07 USDC`).
+- **10 Live Data Feeds + Prepaid Pass (`/v1/feeds/*`):** Hyperliquid funding APR, Polymarket odds/arb gaps, Base & Solana DEX momentum, Composite Market Regime, Regulatory Recalls, Alpha Bundle, 48h Archive, GitHub Bounties, Audit Dataset & free `GET /v1/feeds/preview`.
+- **11 Core Utilities + State/Oracle (`/v1/*`):** Prompt-injection & MCP hijack scan, token risk check, AI text audit, SaaS pricing extractor, recursive SPF/DMARC, HTML-to-Markdown, KV memory/cron watcher, Ed25519 oracle attestations.
 
 ```json
 {
@@ -64,7 +70,18 @@ For 17 additional niche tools (prompt-injection scan, AI-writing tells, recursiv
 }
 ```
 
-- Hub catalog: https://kirill-x402-api-hub.srbrkirill.workers.dev/health
-- x402scan Explorer: https://www.x402scan.com/server/be7af0a2-a824-4805-83c1-2f37100d1cbb
-- Official MCP Registry: https://registry.modelcontextprotocol.io/v0/servers?search=sitepulse-x402-mcp
-- Storefront: https://srbrkirill-arch.github.io/
+### Node.js SDK, CLI, GitHub Action, n8n & ElizaOS Kit
+
+Use our zero-dependency integration kit [`srbrkirill-arch/x402-deep-intel-kit`](https://github.com/srbrkirill-arch/x402-deep-intel-kit) directly via `npx` or in CI/workflows:
+
+```bash
+npx github:srbrkirill-arch/x402-deep-intel-kit preview
+npx github:srbrkirill-arch/x402-deep-intel-kit call sec-edgar --ticker NVDA --limit 3
+```
+
+- **PayAPI Settlement-Verified Listings:** [SitePulse Audit](https://payapi.market/api/sitepulse-website-seo-security-ai-crawler-audit-3a6241f6) | [Market Search (`srbrkirill`)](https://payapi.market/marketplace?q=srbrkirill)
+- **Hub Catalog:** https://kirill-x402-api-hub.srbrkirill.workers.dev/health
+- **OpenAPI 3.1 (`x-payment-info`):** https://kirill-x402-api-hub.srbrkirill.workers.dev/openapi.json
+- **x402scan Explorer:** https://www.x402scan.com/server/be7af0a2-a824-4805-83c1-2f37100d1cbb
+- **Official MCP Registry:** https://registry.modelcontextprotocol.io/v0/servers?search=sitepulse-x402-mcp
+- **Storefront:** https://srbrkirill-arch.github.io/
