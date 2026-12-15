@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.srbrkirill-arch/sitepulse-x402-mcp",
   "title": "Kirill x402 API Hub MCP",
-  "description": "45 x402 Base USDC APIs & 43 MCP tools: USA/China deep business data, GoPlus/CISA/OSV security, 10 live alpha feeds & core audits.",
+  "description": "45 USA/China/Deep-Intel/Crypto/Feed APIs & 47 MCP tools: 3 free daily trial calls (trial=true), 1-click $0.10 USDC Pass (/pass), and per-call Base USDC (x402 v2).",
   "websiteUrl": "https://srbrkirill-arch.github.io/",
   "icons": [
     {
@@ -15,7 +15,7 @@
     "url": "https://github.com/srbrkirill-arch/sitepulse-x402-mcp",
     "source": "github"
   },
-  "version": "3.0.0",
+  "version": "4.0.0",
   "remotes": [
     {
       "type": "streamable-http",

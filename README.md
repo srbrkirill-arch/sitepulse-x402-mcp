@@ -49,9 +49,12 @@ export X402_PRICE_USDC=0.02
 python server.py --http 8787
 ```
 
-## Optional hosted Streamable HTTP MCP & SDK/Action Kit
+## Optional hosted Streamable HTTP MCP, 3-Call Free Trial & Instant Pass
 
-For **45 hosted pay-per-call endpoints** (and **43 MCP tools**) without running local Python for each route, connect to our remote Streamable HTTP MCP endpoint:
+For **45 hosted pay-per-call endpoints** (**47 MCP tools**) without running local Python for each route, connect to our remote Streamable HTTP MCP endpoint:
+
+- **Free to try right inside MCP:** Pass `"trial": true` on any read-only tool call for **3 free calls/day** (no wallet or API key required).
+- **1-Click Prepaid Pass (recommended for Cursor / Claude Desktop / OpenClaw):** Buy an instant `X-Feed-Key` from **$0.10 USDC** (`10` calls) with Rabby/MetaMask at **https://kirill-x402-api-hub.srbrkirill.workers.dev/pass** (or https://srbrkirill-arch.github.io/pass.html) — zero per-call signatures needed.
 
 - **5 USA Deep Data (`/v1/us/*`):** SEC EDGAR filings, USASpending federal contracts, ClinicalTrials.gov v2 pipeline, NY Fed SOFR / US Treasury rates, NHTSA safety recalls (`$0.03–$0.07 USDC`).
 - **5 China Deep Data (`/v1/cn/*`):** NBS PMI/Customs/CPI & PBOC LPR, A-Share & Northbound flows, HKEX filings, BIS export controls + SEC 20-F/6-K, UN Comtrade + LEI (`$0.06–$0.07 USDC`).
@@ -64,7 +67,10 @@ For **45 hosted pay-per-call endpoints** (and **43 MCP tools**) without running 
   "mcpServers": {
     "kirill-x402-api-hub": {
       "type": "streamable-http",
-      "url": "https://kirill-x402-api-hub.srbrkirill.workers.dev/mcp"
+      "url": "https://kirill-x402-api-hub.srbrkirill.workers.dev/mcp",
+      "headers": {
+        "X-Feed-Key": "OPTIONAL_KPASS_FROM_PASS_CHECKOUT"
+      }
     }
   }
 }

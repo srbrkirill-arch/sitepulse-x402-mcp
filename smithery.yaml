@@ -1,0 +1,12 @@
+startCommand:
+  type: http
+  url: https://kirill-x402-api-hub.srbrkirill.workers.dev/mcp
+  configSchema:
+    type: object
+    properties:
+      feed_key:
+        type: string
+        title: Prepaid X-Feed-Key Pass (Optional)
+        description: Optional kpass_... key from https://kirill-x402-api-hub.srbrkirill.workers.dev/pass (or use trial=true for 3 free calls/day).
+  headers:
+    X-Feed-Key: "{{feed_key}}"
