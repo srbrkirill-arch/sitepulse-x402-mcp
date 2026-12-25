@@ -1,6 +1,7 @@
 # SitePulse Audit MCP Server (with x402 API Bridge)
 
 [![Kirill x402 API Hub MCP connector](https://glama.ai/mcp/connectors/dev.workers.srbrkirill.kirill-x402-api-hub/kirill-x402-api-hub-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/dev.workers.srbrkirill.kirill-x402-api-hub/kirill-x402-api-hub-mcp)
+[![Kirill x402 API Hub MCP server](https://mcprush.com/badge/kirill-x402-api-hub-mcp/card.svg)](https://mcprush.com/to/kirill-x402-api-hub-mcp?ref=badge)
 
 Standalone, zero-dependency Python 3.10+ Model Context Protocol (MCP) server for technical SEO, HTTP security header, and AI-crawler (`robots.txt` / `sitemap.xml`) audits. It runs locally over `stdio` or as a local HTTP server with optional `x402` Base USDC paywall support (`server.py`), and also ships an optional bridge client (`mcp_bridge.py`) and agent skill (`SKILL.md`) for connecting to 20 hosted endpoints.
 
@@ -53,7 +54,8 @@ python server.py --http 8787
 
 For **45 hosted pay-per-call endpoints** (**47 MCP tools**) without running local Python for each route, connect to our remote Streamable HTTP MCP endpoint:
 
-- **Free to try right inside MCP:** Pass `"trial": true` on any read-only tool call for **3 free calls/day** (no wallet or API key required).
+- **Free to try right inside MCP:** Interactive MCP clients (Cursor, Claude Desktop, Glama, etc.) automatically get **3 free read-only calls/day** (or pass `"trial": true` explicitly) — no wallet or API key required.
+- **Standard `@x402/mcp` + Multi-Chain USDC (`x402 v1 & v2`):** Supports `_meta["x402/payment"]` (and `_meta["x402/payment-response"]`) as well as `PAYMENT-SIGNATURE` / `X-PAYMENT` across **Base, Arbitrum, Polygon, and Solana** USDC, plus Bitcoin L402.
 - **1-Click Prepaid Pass (recommended for Cursor / Claude Desktop / OpenClaw):** Buy an instant `X-Feed-Key` from **$0.10 USDC** (`10` calls) with Rabby/MetaMask at **https://kirill-x402-api-hub.srbrkirill.workers.dev/pass** (or https://srbrkirill-arch.github.io/pass.html) — zero per-call signatures needed.
 
 - **5 USA Deep Data (`/v1/us/*`):** SEC EDGAR filings, USASpending federal contracts, ClinicalTrials.gov v2 pipeline, NY Fed SOFR / US Treasury rates, NHTSA safety recalls (`$0.03–$0.07 USDC`).
@@ -90,4 +92,5 @@ npx github:srbrkirill-arch/x402-deep-intel-kit call sec-edgar --ticker NVDA --li
 - **OpenAPI 3.1 (`x-payment-info`):** https://kirill-x402-api-hub.srbrkirill.workers.dev/openapi.json
 - **x402scan Explorer:** https://www.x402scan.com/server/be7af0a2-a824-4805-83c1-2f37100d1cbb
 - **Official MCP Registry:** https://registry.modelcontextprotocol.io/v0/servers?search=sitepulse-x402-mcp
+- **mcprush Listing:** https://mcprush.com/to/kirill-x402-api-hub-mcp?ref=badge
 - **Storefront:** https://srbrkirill-arch.github.io/
